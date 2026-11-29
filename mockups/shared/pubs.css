@@ -13,6 +13,9 @@
 .pub-list { list-style: none; margin: 0; padding: 0; }
 .pub { display: grid; grid-template-columns: 132px 1fr; gap: 20px; padding: 0 0 26px; margin-bottom: 26px; border-bottom: 1px solid var(--rule); }
 .pub:last-child { border-bottom: 0; }
+/* The topic buttons hide papers and empty years with the hidden attribute. The grid display above would
+   otherwise override it, and the buttons would appear to do nothing. */
+.pub[hidden], .pub-year[hidden] { display: none; }
 .pub-fig img, .pub-fig-empty { width: 132px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); display: block; }
 .pub-fig-empty { display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); font: 500 11px/1.2 var(--mono); text-align: center; padding: 8px; letter-spacing: 0.04em; }
 .pub-meta { color: var(--accent); margin-bottom: 6px; }
